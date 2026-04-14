@@ -1,0 +1,26 @@
+<head>
+    <link rel="stylesheet" href="css/style.css"> </head>
+<body>
+    <div id="step1" class="form-step active">
+        <input type="text" id="ism" class="validate" placeholder="Ism">
+        <select id="viloyat" class="validate" onchange="loadTumanlar()">
+            <option value="">Viloyat</option>
+        </select>
+        <select id="tuman" class="validate" disabled>
+            <option value="">Tuman</option>
+        </select>
+        <button onclick="nextStep(2)">Keyingi</button>
+    </div>
+
+    <div id="step2" class="form-step" style="display:none;">
+        <select id="fan1" class="validate" onchange="handleSertifikat('fan1', 'c1')">
+            <option value="ingliz">Ingliz tili</option>
+            <option value="matematika">Matematika</option>
+        </select>
+        <div id="c1" style="display:none;"></div>
+        <button onclick="alert('Profil yaratildi!')">Tugatish</button>
+    </div>
+
+    <script src="js/locations.js"></script> 
+    <script src="js/register.js"></script>
+</body>

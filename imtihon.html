@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Imtihon | ProbaTest</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+
+    <header class="sticky-header">
+  <div class="header-container">
+    <a href="index.html" class="logo">DTM<span style="color:#00c853;">quizly</span></a>
+    
+    <nav class="nav-menu">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="about.html">Biz haqimizda</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="imtixon.html">Imtihonlar</a>
+    </nav>
+
+    <div style="display:flex; align-items:center; gap:20px;">
+      <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <a href="register.html" class="btn-primary" style="padding:10px 24px; font-size:1rem;">Ro‘yxatdan o‘tish</a>
+    </div>
+
+    <!-- Mobil hamburger -->
+    <div class="hamburger">☰</div>
+  </div>
+</header>
+
+
+
+<nav class="navbar">
+        <div class="container nav-flex">
+            <a href="#" class="logo">Proba<span>Test</span></a>
+            <div id="mainTimer" style="font-size: 26px; font-weight: 800; color: var(--primary);">03:00:00</div>
+            <div style="display:flex; gap:15px;">
+                
+                <button class="btn-primary" onclick="confirmFinish()">Imtihonni Yakunlash</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container test-layout">
+        <aside>
+            <div class="card" style="padding: 20px;">
+                <h4 style="margin-bottom: 20px; color: var(--primary);">Sizning Fanlar:</h4>
+                <div id="subjectTabs"></div>
+            </div>
+        </aside>
+
+        <main>
+            <div class="card" id="questionBox">
+                <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <span id="activeSubjectName" class="badge" style="font-size: 16px;">Fan</span>
+                    <span id="qIndicator" style="font-weight: 700;">Savol 1/30</span>
+                </div>
+                <h2 id="questionText" style="font-size: 26px; margin-bottom: 30px;">Yuklanmoqda...</h2>
+                <div id="optionsGrid"></div>
+                <div style="display:flex; justify-content: space-between; margin-top: 40px;">
+                    <button class="btn-outline" onclick="changeQ(-1)">← Oldingi</button>
+                    <button class="btn-primary" onclick="changeQ(1)">Keyingi →</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>DTMquizly</h3>
+      <p>10–11-sinf o‘quvchilari va abituriyentlar uchun zamonaviy DTM tayyorgarlik platformasi.<br>
+      Real testlar, batafsil natijalar va ustozlar yordami.</p>
+      <div class="social-icons">
+        <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Tezkor havolalar</h3>
+      <ul>
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="register.html">Ro‘yxatdan o‘tish</a></li>
+        <li><a href="test.html">Test boshlash</a></li>
+        <li><a href="dashboard.html">Mening natijalarim</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Fanlar</h3>
+      <ul>
+        <li><a href="#">Ona tili va adabiyot</a></li>
+        <li><a href="#">O‘zbekiston tarixi</a></li>
+        <li><a href="#">Matematika</a></li>
+        <li><a href="#">Fizika / Kimyo / Biologiya</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Aloqa</h3>
+      <p><strong>Loyiha muallifi:</strong><br>Juraqulova Zebiniso</p>
+      <p><strong>Email:</strong> info@dtmquizly.uz</p>
+      <p><strong>Telegram:</strong> @dtmquizly</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    &copy; 2026 DTMquizly. Barcha huquqlar himoyalangan. | Loyiha: Juraqulova Zebiniso
+  </div>
+</footer>
+
+    <script src="js/questions.js"></script>
+    <script>
+        let currentSubject = "";
+        let currentIdx = 0;
+        let answers = {};
+
+        window.onload = () => {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            const subjects = [
+                "Ona tili (Majburiy)",
+                "Matematika (Majburiy)",
+                "Tarix (Majburiy)",
+                ...directions[user.direction]
+            ];
+
+            subjects.forEach(s => answers[s] = {});
+            currentSubject = subjects[0];
+
+            renderTabs(subjects);
+            renderQuestion();
+            startTimer(10800);
+        };
+
+        function renderTabs(subs) {
+            const container = document.getElementById('subjectTabs');
+            container.innerHTML = '';
+            subs.forEach(s => {
+                const count = Object.keys(answers[s]).length;
+                const div = document.createElement('div');
+                div.className = `subj-card ${currentSubject === s ? 'active' : ''}`;
+                div.innerHTML = `<span>${s}</span> <span class="badge">${count}</span>`;
+                div.onclick = () => {
+                    currentSubject = s;
+                    currentIdx = 0;
+                    renderTabs(subs);
+                    renderQuestion();
+                };
+                container.appendChild(div);
+            });
+        }
+
+        function renderQuestion() {
+            const q = allQuestions[currentSubject][currentIdx];
+            document.getElementById('activeSubjectName').innerText = currentSubject;
+            document.getElementById('qIndicator').innerText = `Savol ${currentIdx + 1}/${allQuestions[currentSubject].length}`;
+            document.getElementById('questionText').innerText = q.q;
+
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+            q.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = `option-btn ${answers[currentSubject][currentIdx] === i ? 'selected' : ''}`;
+                btn.innerHTML = `<b>${String.fromCharCode(65 + i)})</b> ${opt}`;
+                btn.onclick = () => {
+                    answers[currentSubject][currentIdx] = i;
+                    renderQuestion();
+                    renderTabs(Object.keys(answers));
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function changeQ(dir) {
+            const max = allQuestions[currentSubject].length;
+            if (dir === 1 && currentIdx < max - 1) currentIdx++;
+            if (dir === -1 && currentIdx > 0) currentIdx--;
+            renderQuestion();
+        }
+
+        function startTimer(sec) {
+            const timerEl = document.getElementById('mainTimer');
+            const update = () => {
+                let h = Math.floor(sec / 3600);
+                let m = Math.floor((sec % 3600) / 60);
+                let s = sec % 60;
+                timerEl.innerText = `${h < 10 ? '0' : ''}${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+            };
+            update();
+            setInterval(() => {
+                sec--;
+                if (sec < 0) return;
+                update();
+            }, 1000);
+        }
+
+async function confirmFinish() {
+    if (confirm("Imtihonni yakunlashni xohlaysizmi?")) {
+        // 1. Ma'lumotlarni tayyorlash
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        const flatQuestions = [];
+        const flatAnswers = [];
+        
+        Object.keys(answers).forEach(subject => {
+            allQuestions[subject].forEach((q, idx) => {
+                flatQuestions.push({ ...q, subject: subject });
+                flatAnswers.push(answers[subject][idx] !== undefined ? answers[subject][idx] : -1);
+            });
+        });
+
+        const finalData = {
+            userName: user.fullName,
+            direction: user.direction,
+            results: flatAnswers,
+            date: new Date().toISOString()
+        };
+
+        // 2. BACKENDGA YUBORISH (Almashtirilgan qismi)
+        try {
+            // Bu yerga haqiqiy backend manzilingiz yoziladi
+            const response = await fetch('https://sizning-api-manzilingiz.com/save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(finalData)
+            });
+        } catch (err) {
+            console.log("Hozircha backend ulanmagan, local xotiraga saqlandi.");
+        }
+
+        // 3. Natija sahifasiga o'tish (O'zgarmaydi)
+        localStorage.setItem('lastResult', JSON.stringify({
+            questions: flatQuestions,
+            answers: flatAnswers
+        }));
+        location.href = 'result.html';
+    }
+}
+    </script>
+</body>
+</html>

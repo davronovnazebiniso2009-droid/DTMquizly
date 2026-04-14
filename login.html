@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ro'yxatdan o'tish | PROBA-GREEN</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+    <header class="sticky-header">
+  <div class="header-container">
+    <a href="index.html" class="logo">DTM<span style="color:#00c853;">quizly</span></a>
+    
+    <nav class="nav-menu">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="about.html">Biz haqimizda</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="imtixon.html">Imtihonlar</a>
+    </nav>
+
+    <div style="display:flex; align-items:center; gap:20px;">
+      <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <a href="register.html" class="btn-primary" style="padding:10px 24px; font-size:1rem;">Ro‘yxatdan o‘tish</a>
+    </div>
+
+    <!-- Mobil hamburger -->
+    <div class="hamburger">☰</div>
+  </div>
+</header>
+    <!-- navbar ichiga, logo dan keyin yoki o'ng tarafga -->
+<button class="btn-outline" onclick="goBack()" style="margin-left: 15px;">
+    ← Orqaga
+</button>
+    <div class="auth-wrapper">
+        <div class="card" style="max-width: 600px; width: 100%;">
+            <h2 style="text-align:center; font-size: 32px; margin-bottom: 10px; color: var(--primary);">Xush kelibsiz!
+            </h2>
+            <p style="text-align:center; color: var(--text-muted); margin-bottom: 30px;">DTM imtihon simulyatoriga
+                profil yarating</p>
+            <form id="regForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;"> <input type="text" id="name"
+                        placeholder="Ismingiz" required> <input type="text" id="surname" placeholder="Familiyangiz"
+                        required> </div> <select id="region" onchange="updateDistricts()" required>
+                    <option value="">Viloyatni tanlang</option>
+                </select> <select id="district" required>
+                    <option value="">Tumanni tanlang</option>
+                </select> <input type="text" id="school" placeholder="O'quv maskani (masalan: 1-maktab)" required>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Profilni
+                    tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+    <footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>DTMquizly</h3>
+      <p>10–11-sinf o‘quvchilari va abituriyentlar uchun zamonaviy DTM tayyorgarlik platformasi.<br>
+      Real testlar, batafsil natijalar va ustozlar yordami.</p>
+      <div class="social-icons">
+        <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Tezkor havolalar</h3>
+      <ul>
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="register.html">Ro‘yxatdan o‘tish</a></li>
+        <li><a href="test.html">Test boshlash</a></li>
+        <li><a href="dashboard.html">Mening natijalarim</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Fanlar</h3>
+      <ul>
+        <li><a href="#">Ona tili va adabiyot</a></li>
+        <li><a href="#">O‘zbekiston tarixi</a></li>
+        <li><a href="#">Matematika</a></li>
+        <li><a href="#">Fizika / Kimyo / Biologiya</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Aloqa</h3>
+      <p><strong>Loyiha muallifi:</strong><br>Juraqulova Zebiniso</p>
+      <p><strong>Email:</strong> info@dtmquizly.uz</p>
+      <p><strong>Telegram:</strong> @dtmquizly</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    &copy; 2026 DTMquizly. Barcha huquqlar himoyalangan. | Loyiha: Juraqulova Zebiniso
+  </div>
+</footer>
+    <script src="js/locations.js"></script>
+    <script src="js/main.js"></script>
+    <script> const regSelect = document.getElementById('region'); Object.keys(locationData).forEach(reg => { regSelect.innerHTML += <option value="${reg}">${reg}</option>; }); </script>
+</body>
+
+</html>
